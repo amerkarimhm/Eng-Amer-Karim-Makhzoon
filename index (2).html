@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eng Amer Karim · AK125 — مخزون / أداة جرد الأصناف والقيمة والتنبيه</title>
+<meta name="description" content="أداة مخزون بسيطة وشغالة: أصناف وكميات وحد أدنى وأسعار، قيمة المخزون، تنبيه النقص، حفظ تلقائي في المتصفح، وتصدير CSV. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0f130c; --panel:#1a2014; --panel2:#212a1a; --line:#39432a;
+  --ink:#f3f6e6; --dim:#b3bd9c; --lime:#cbdc7a; --lime2:#e2ee9f;
+  --amber:#e0a75e; --bad:#f08a7a; --good:#9fd88a;
+  --r:16px; --max:1160px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1000px 480px at 12% -8%, rgba(203,220,122,.14), transparent 62%),
+    radial-gradient(900px 440px at 92% 108%, rgba(224,167,94,.12), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI","Tahoma","Noto Naskh Arabic",system-ui,sans-serif;
+  line-height:1.72;
+}
+.num,.ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+a{color:var(--lime2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+
+header.top{position:sticky;top:0;z-index:40;background:rgba(15,19,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:var(--max);margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.badge{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--dim)}
+.topnav{margin-inline-start:auto;display:flex;gap:5px;flex-wrap:wrap}
+.topnav a{font-size:14px;color:var(--dim);padding:6px 9px;border-radius:9px;border:1px solid transparent}
+.topnav a:hover{color:var(--ink);border-color:var(--line);text-decoration:none}
+.sndbtn{font:inherit;font-size:13px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 11px;cursor:pointer}
+.sndbtn:hover{border-color:var(--lime)}
+
+.hero{padding:30px 0 8px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+h1{font-size:clamp(23px,3.2vw,36px);line-height:1.35;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--lime2)}
+.lede{color:var(--dim);margin:0 0 14px;font-size:16px;max-width:54ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+
+.scene{position:relative;height:220px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,#182010,#11160c);overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes slidein{from{transform:translateX(-26px);opacity:0}to{transform:translateX(0);opacity:1}}
+.box{animation:slidein .9s ease-out backwards}
+.box:nth-of-type(2){animation-delay:.15s}
+.box:nth-of-type(3){animation-delay:.3s}
+.box:nth-of-type(4){animation-delay:.45s}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+.warnled{animation:blink 1.6s ease-in-out infinite}
+.scene .cap{position:absolute;bottom:9px;inset-inline-start:13px;font-size:12px;color:var(--dim)}
+.scene .cap b{color:var(--lime2)}
+
+section{padding:24px 0}
+h2{font-size:clamp(18px,2.2vw,24px);margin:0 0 5px}
+.sub{color:var(--dim);margin:0 0 16px;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:var(--dim);margin-bottom:5px}
+input.f,select.f{width:100%;font:inherit;font-size:15.5px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 11px;outline:none}
+input.f[type=number]{direction:ltr;unicode-bidi:isolate;text-align:right}
+input.f:focus,select.f:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(203,220,122,.16)}
+.err{display:none;margin-top:11px;font-size:14px;color:#241005;background:var(--bad);border-radius:11px;padding:8px 12px}
+.err.on{display:block}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-weight:700;cursor:pointer;border-radius:11px;padding:10px 18px;border:1px solid transparent}
+.btn.p{color:#1a2008;background:linear-gradient(180deg,var(--lime2),var(--lime))}
+.btn.s{color:var(--ink);background:transparent;border-color:var(--line)}
+.btn.d{color:#2a0f0a;background:var(--bad);border-color:transparent}
+.btn:hover{filter:brightness(1.06)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:16px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.kpi .k{font-size:12.5px;color:var(--dim);margin-bottom:3px}
+.kpi .v{font-size:clamp(18px,2.4vw,25px);font-weight:800;direction:ltr;unicode-bidi:isolate;text-align:right}
+.kpi.hi{background:linear-gradient(160deg,rgba(203,220,122,.18),rgba(203,220,122,.05));border-color:rgba(203,220,122,.4)}
+.kpi.warn{background:linear-gradient(160deg,rgba(240,138,122,.16),rgba(240,138,122,.04));border-color:rgba(240,138,122,.4)}
+.kpi .n{font-size:12px;color:#8d977c;margin-top:2px}
+
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:6px 0 12px}
+.toolbar .grow{flex:1 1 200px;min-width:170px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:660px}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:var(--panel2);color:var(--dim);font-size:13px;font-weight:700}
+thead th:nth-child(2),thead th:nth-child(3),thead th:nth-child(4),thead th:nth-child(5){text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(203,220,122,.06)}
+td.n{text-align:left;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.tag.low{color:#2a0f0a;background:var(--bad);border-color:transparent;font-weight:700}
+.tag.ok{color:var(--good);border-color:rgba(159,216,138,.45)}
+.qbtn{font:inherit;font-size:13px;cursor:pointer;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:2px 9px;margin-inline-start:4px}
+.qbtn:hover{border-color:var(--lime)}
+.xbtn{font:inherit;font-size:13px;cursor:pointer;background:transparent;color:var(--bad);border:1px solid rgba(240,138,122,.45);border-radius:8px;padding:2px 9px}
+.xbtn:hover{background:rgba(240,138,122,.14)}
+.empty{padding:26px 12px;text-align:center;color:var(--dim);font-size:14.5px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
+.step .no{font-size:12px;color:var(--lime2);font-weight:700;margin-bottom:4px}
+.step h3{margin:0 0 5px;font-size:15.5px}
+.step p{margin:0;color:var(--dim);font-size:14px}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 15px;margin-bottom:9px}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+details p{color:var(--dim);font-size:14.5px;margin:8px 0 0}
+
+footer{margin-top:22px;border-top:1px solid var(--line);background:rgba(26,32,20,.6)}
+.foot{max-width:var(--max);margin:0 auto;padding:20px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px}
+.foot .tag2{font-weight:700;color:var(--ink)}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:16px;padding-top:20px}
+  .scene{height:172px}
+  .topnav{order:3;width:100%;margin-inline-start:0}
+}
+@media(max-width:520px){
+  .wrap{padding:0 13px}
+  .card{padding:13px}
+  .kpi .v{font-size:20px}
+  .foot{flex-direction:column;align-items:flex-start;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){ .box,.warnled{animation:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <span class="dot"></span>
+    <span class="brand">Eng Amer Karim</span>
+    <span class="badge">AK125</span>
+    <nav class="topnav">
+      <a href="#add">إضافة صنف</a>
+      <a href="#stock">المخزون</a>
+      <a href="#how">إزاي تستخدمها</a>
+      <a href="#asela">أسئلة</a>
+    </nav>
+    <button class="sndbtn" id="sndBtn" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1>مخزونك <em>مكتوب ومحسوب</em><br>من غير دفتر ولا إكسيل</h1>
+      <p class="lede">اكتب أصنافك: الاسم، الكمية، الحد الأدنى، وسعر الوحدة. الأداة تحسب قيمة كل صنف وقيمة المخزون كله، وتنبّهك على أي صنف نزل تحت الحد الأدنى، وتحفظ شغلك تلقائيًا في المتصفح عشان تلاقيه زي ما سيبته لما ترجع، وتقدر تصدّر الجرد CSV في أي وقت.</p>
+      <div class="pills">
+        <span class="pill">حفظ تلقائي في المتصفح</span>
+        <span class="pill">تنبيه النقص</span>
+        <span class="pill">تصدير CSV</span>
+        <span class="pill">بحث وترتيب</span>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 320 220" preserveAspectRatio="none">
+        <g stroke="#39432a" stroke-width="2">
+          <line x1="18" y1="70" x2="302" y2="70"/><line x1="18" y1="140" x2="302" y2="140"/><line x1="18" y1="200" x2="302" y2="200"/>
+          <line x1="18" y1="40" x2="18" y2="205"/><line x1="302" y1="40" x2="302" y2="205"/>
+        </g>
+        <rect class="box" x="34" y="42" width="34" height="26" rx="3" fill="#cbdc7a" opacity=".85"/>
+        <rect class="box" x="78" y="48" width="28" height="20" rx="3" fill="#e0a75e" opacity=".8"/>
+        <rect class="box" x="120" y="38" width="38" height="30" rx="3" fill="#cbdc7a" opacity=".55"/>
+        <rect class="box" x="44" y="112" width="40" height="26" rx="3" fill="#e0a75e" opacity=".55"/>
+        <rect class="box" x="96" y="118" width="26" height="20" rx="3" fill="#cbdc7a" opacity=".7"/>
+        <rect x="200" y="106" width="88" height="34" rx="6" fill="#212a1a" stroke="#39432a"/>
+        <text x="212" y="128" fill="#b3bd9c" font-size="11">قيمة المخزون</text>
+        <circle class="warnled" cx="272" cy="123" r="6" fill="#f08a7a"/>
+      </svg>
+      <span class="cap">كل صنف <b>تحت الحد</b> بيولّع أحمر</span>
+    </div>
+  </section>
+
+  <section id="add">
+    <h2>إضافة صنف</h2>
+    <p class="sub">اكتب بيانات الصنف وأضفه، وهتلاقيه نزل في جدول المخزون على طول.</p>
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label class="f" for="name">اسم الصنف</label>
+          <input class="f" id="name" type="text" placeholder="مثال: أرز" maxlength="40">
+        </div>
+        <div>
+          <label class="f" for="qty">الكمية</label>
+          <input class="f" id="qty" type="number" inputmode="decimal" min="0" step="any" value="10">
+        </div>
+        <div>
+          <label class="f" for="min">الحد الأدنى</label>
+          <input class="f" id="min" type="number" inputmode="decimal" min="0" step="any" value="5">
+        </div>
+        <div>
+          <label class="f" for="price">سعر الوحدة (جنيه)</label>
+          <input class="f" id="price" type="number" inputmode="decimal" min="0" step="any" value="20">
+        </div>
+        <div>
+          <label class="f" for="unit">الوحدة</label>
+          <select class="f" id="unit">
+            <option>قطعة</option>
+            <option selected>كيس</option>
+            <option>كرتونة</option>
+            <option>كيلو</option>
+            <option>لتر</option>
+            <option>علبة</option>
+          </select>
+        </div>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="actions">
+        <button class="btn p" id="addBtn" type="button">أضف الصنف</button>
+        <button class="btn s" id="sampleBtn" type="button">حمّل جرد تجريبي</button>
+        <button class="btn d" id="clearBtn" type="button">امسح كل الجرد</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="stock">
+    <h2>المخزون</h2>
+    <p class="sub">اضغط + أو − لتعديل الكمية، و«احذف» لشيل الصنف. كل تعديل بيتحفظ لوحده.</p>
+
+    <div class="kpis">
+      <div class="kpi hi">
+        <div class="k">قيمة المخزون</div>
+        <div class="v" id="kTotal">0.00</div>
+        <div class="n">جنيه</div>
+      </div>
+      <div class="kpi">
+        <div class="k">عدد الأصناف</div>
+        <div class="v" id="kItems">0</div>
+        <div class="n">صنف</div>
+      </div>
+      <div class="kpi">
+        <div class="k">إجمالي الوحدات</div>
+        <div class="v" id="kUnits">0</div>
+        <div class="n">وحدة</div>
+      </div>
+      <div class="kpi warn">
+        <div class="k">أصناف تحت الحد</div>
+        <div class="v" id="kLow">0</div>
+        <div class="n">محتاجة طلب</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="grow">
+        <label class="f" for="search">بحث بالاسم</label>
+        <input class="f" id="search" type="text" placeholder="اكتب جزء من اسم الصنف">
+      </div>
+      <div>
+        <label class="f" for="sort">الترتيب</label>
+        <select class="f" id="sort">
+          <option value="low" selected>النقص الأول</option>
+          <option value="name">الاسم</option>
+          <option value="value">القيمة (الأعلى)</option>
+          <option value="qty">الكمية (الأقل)</option>
+          <option value="recent">الأحدث إضافة</option>
+        </select>
+      </div>
+      <div>
+        <label class="f" for="csvBtn">&nbsp;</label>
+        <button class="btn s" id="csvBtn" type="button">صدّر CSV</button>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الصنف</th>
+            <th>الكمية</th>
+            <th>الحد الأدنى</th>
+            <th>سعر الوحدة</th>
+            <th>قيمة الصنف</th>
+            <th>الحالة</th>
+            <th>تعديل</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>مفيش أصناف لسه. ضيف صنف من فوق، أو اضغط «حمّل جرد تجريبي».</div>
+  </section>
+
+  <section id="how">
+    <h2>إزاي تستخدمها</h2>
+    <p class="sub">ثلاث خطوات وبس، وكل حاجة بتتحفظ لوحدها.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="no">1</div>
+        <h3>اكتب الصنف</h3>
+        <p>الاسم والكمية والحد الأدنى وسعر الوحدة. الحد الأدنى هو الرقم اللي تحته الصنف يبقى محتاج طلب.</p>
+      </div>
+      <div class="step">
+        <div class="no">2</div>
+        <h3>راقب التنبيه</h3>
+        <p>أي صنف كميته أقل من أو تساوي الحد الأدنى بيظهر بالأحمر، ورقم «أصناف تحت الحد» بيزيد في الملخص.</p>
+      </div>
+      <div class="step">
+        <div class="no">3</div>
+        <h3>صدّر واطلب</h3>
+        <p>اضغط «صدّر CSV» وتفتح معاك قائمة الأصناف كاملة بالكميات والقيم، تبعتها للمخزن أو للمورد.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="asela">
+    <h2>أسئلة بتتكرر</h2>
+    <details>
+      <summary>البيانات بتتحفظ فين؟</summary>
+      <p>في متصفحك نفسه (التخزين المحلي)، مش على أي سيرفر. يعني لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، هتلاقي الجرد فاضي. عشان كده خد نسخة CSV كل فترة.</p>
+    </details>
+    <details>
+      <summary>إزاي بتتحسب قيمة المخزون؟</summary>
+      <p>لكل صنف: الكمية × سعر الوحدة. والإجمالي هو مجموع قيم الأصناف كلها. لو عدّلت الكمية، القيمة والإجمالي بيتحدثوا على طول.</p>
+    </details>
+    <details>
+      <summary>الحد الأدنى بيتقارن إزاي؟</summary>
+      <p>لو الكمية أقل من أو تساوي الحد الأدنى، الصنف بيتعلّم «تحت الحد». مثلًا حد أدنى 5 وكمية 5 تعني إنك محتاج تطلب قبل ما تخلص.</p>
+    </details>
+    <details>
+      <summary>ممكن أستخدمها لأكتر من فرع؟</summary>
+      <p>الأداة بتشيل جرد واحد في كل متصفح. لو عندك أكتر من فرع، افتحها في متصفح أو جهاز مختلف لكل فرع، وصدّر CSV من كل واحد.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div><span class="tag2">Eng Amer Karim · AK125</span></div>
+    <div>
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة الذاتية</a> ·
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">الموقع</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEY = "ak125-makhzoon-v1";
+  var $ = function(id){ return document.getElementById(id); };
+  var items = [];
+  var seq = 1;
+
+  var fmt = function(v){
+    if (!isFinite(v)) return "0.00";
+    return Number(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  };
+  var fmtQty = function(v){
+    var n = Number(v);
+    if (!isFinite(n)) return "0";
+    return (Math.round(n * 100) / 100).toLocaleString("en-US", {maximumFractionDigits: 2});
+  };
+
+  /* ---------- sound ---------- */
+  var sndOn = false, ctx = null;
+  function tone(f, d, t){
+    if (!sndOn) return;
+    try {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = t || "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + d);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + d + 0.02);
+    } catch (e) {}
+  }
+  $("sndBtn").addEventListener("click", function(){
+    sndOn = !sndOn;
+    this.textContent = sndOn ? "الصوت: شغال" : "الصوت: مقفول";
+    if (sndOn) { tone(600, .1); setTimeout(function(){ tone(820, .12); }, 100); }
+  });
+
+  /* ---------- storage ---------- */
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify({items: items, seq: seq})); } catch (e) {}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (d && Array.isArray(d.items)) {
+        items = d.items.map(function(x){
+          return {id: +x.id || 0, name: String(x.name || ""), qty: +x.qty || 0,
+                  min: +x.min || 0, price: +x.price || 0, unit: String(x.unit || "قطعة"),
+                  ts: +x.ts || 0};
+        });
+        seq = Math.max(+d.seq || 1, items.reduce(function(m, x){ return Math.max(m, x.id + 1); }, 1));
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  /* ---------- model ---------- */
+  function value(it){ return (+it.qty) * (+it.price); }
+  function isLow(it){ return (+it.qty) <= (+it.min); }
+  function total(){
+    return items.reduce(function(s, it){ return s + value(it); }, 0);
+  }
+  function units(){
+    return items.reduce(function(s, it){ return s + (+it.qty || 0); }, 0);
+  }
+  function lowCount(){
+    return items.filter(isLow).length;
+  }
+
+  function addItem(name, qty, min, price, unit){
+    name = String(name || "").trim();
+    if (!name) return {ok: false, msg: "اكتب اسم الصنف الأول."};
+    if (items.some(function(x){ return x.name.trim() === name; }))
+      return {ok: false, msg: "في صنف بنفس الاسم موجود بالفعل. غيّر الاسم أو عدّل كميته من الجدول."};
+    var q = Number(qty), m = Number(min), p = Number(price);
+    if (!isFinite(q) || q < 0) return {ok: false, msg: "الكمية لازم تكون صفر أو أكبر."};
+    if (!isFinite(m) || m < 0) return {ok: false, msg: "الحد الأدنى لازم يكون صفر أو أكبر."};
+    if (!isFinite(p) || p < 0) return {ok: false, msg: "سعر الوحدة لازم يكون صفر أو أكبر."};
+    items.push({id: seq++, name: name, qty: q, min: m, price: p, unit: unit || "قطعة", ts: Date.now()});
+    save(); render();
+    return {ok: true, msg: "تمت إضافة " + name};
+  }
+
+  function removeItem(id){
+    var before = items.length;
+    items = items.filter(function(x){ return x.id !== +id; });
+    save(); render();
+    return items.length < before;
+  }
+
+  function setQty(id, qty){
+    var it = items.filter(function(x){ return x.id === +id; })[0];
+    if (!it) return false;
+    var q = Number(qty);
+    if (!isFinite(q) || q < 0) return false;
+    it.qty = q; save(); render(); return true;
+  }
+
+  /* ---------- error ---------- */
+  function showErr(m){ $("err").textContent = m; $("err").classList.add("on"); }
+  function clearErr(){ $("err").textContent = ""; $("err").classList.remove("on"); }
+
+  /* ---------- render ---------- */
+  function sortItems(list){
+    var mode = $("sort").value;
+    var arr = list.slice();
+    if (mode === "name") arr.sort(function(a, b){ return a.name.localeCompare(b.name, "ar"); });
+    else if (mode === "value") arr.sort(function(a, b){ return value(b) - value(a); });
+    else if (mode === "qty") arr.sort(function(a, b){ return a.qty - b.qty; });
+    else if (mode === "recent") arr.sort(function(a, b){ return b.ts - a.ts; });
+    else arr.sort(function(a, b){
+      var la = isLow(a) ? 0 : 1, lb = isLow(b) ? 0 : 1;
+      if (la !== lb) return la - lb;
+      var ra = a.min ? a.qty / a.min : 99, rb = b.min ? b.qty / b.min : 99;
+      return ra - rb;
+    });
+    return arr;
+  }
+
+  function render(){
+    var q = $("search").value.trim();
+    var list = q ? items.filter(function(x){ return x.name.indexOf(q) !== -1; }) : items.slice();
+    var rows = sortItems(list);
+    $("tbody").innerHTML = rows.map(function(it){
+      var low = isLow(it);
+      return "<tr>" +
+        "<td>" + esc(it.name) + " <span style='color:#8d977c;font-size:12px'>" + esc(it.unit) + "</span></td>" +
+        "<td class='n'>" + fmtQty(it.qty) + "</td>" +
+        "<td class='n'>" + fmtQty(it.min) + "</td>" +
+        "<td class='n'>" + fmt(it.price) + "</td>" +
+        "<td class='n'>" + fmt(value(it)) + "</td>" +
+        "<td>" + (low ? "<span class='tag low'>تحت الحد</span>" : "<span class='tag ok'>تمام</span>") + "</td>" +
+        "<td><button class='qbtn' data-act='dec' data-id='" + it.id + "' type='button' aria-label='إنقاص'>−</button>" +
+        "<button class='qbtn' data-act='inc' data-id='" + it.id + "' type='button' aria-label='زيادة'>+</button>" +
+        "<button class='xbtn' data-act='del' data-id='" + it.id + "' type='button'>احذف</button></td>" +
+      "</tr>";
+    }).join("");
+    $("empty").hidden = items.length !== 0;
+    if (q && !rows.length) $("empty").hidden = false;
+    $("empty").textContent = items.length === 0
+      ? "مفيش أصناف لسه. ضيف صنف من فوق، أو اضغط «حمّل جرد تجريبي»."
+      : "مفيش صنف بالاسم ده. جرّب كلمة تانية.";
+
+    $("kTotal").textContent = fmt(total());
+    $("kItems").textContent = String(items.length);
+    $("kUnits").textContent = fmtQty(units());
+    $("kLow").textContent = String(lowCount());
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
+    });
+  }
+
+  /* ---------- events ---------- */
+  $("addBtn").addEventListener("click", function(){
+    var r = addItem($("name").value, $("qty").value, $("min").value, $("price").value, $("unit").value);
+    if (!r.ok) { showErr(r.msg); tone(220, .18, "square"); return; }
+    clearErr();
+    $("name").value = "";
+    $("qty").value = "10"; $("min").value = "5"; $("price").value = "20";
+    $("name").focus();
+    tone(640, .1); setTimeout(function(){ tone(880, .12); }, 90);
+  });
+  $("name").addEventListener("keydown", function(e){ if (e.key === "Enter") $("addBtn").click(); });
+  $("tbody").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]");
+    if (!b) return;
+    var id = b.getAttribute("data-id"), act = b.getAttribute("data-act");
+    var it = items.filter(function(x){ return x.id === +id; })[0];
+    if (!it) return;
+    if (act === "inc") { setQty(id, it.qty + 1); tone(700, .07, "triangle"); }
+    else if (act === "dec") { setQty(id, Math.max(0, it.qty - 1)); tone(430, .07, "triangle"); }
+    else if (act === "del") { removeItem(id); tone(260, .13, "sawtooth"); }
+  });
+  $("search").addEventListener("input", render);
+  $("sort").addEventListener("change", function(){ render(); tone(520, .07, "triangle"); });
+
+  $("sampleBtn").addEventListener("click", function(){
+    if (items.length && !confirm("هيتم استبدال الجرد الحالي بالجرد التجريبي. تكمل؟")) return;
+    items = [
+      {id: 1, name: "أرز", qty: 40, min: 10, price: 25, unit: "كيس", ts: Date.now() - 5000},
+      {id: 2, name: "سكر", qty: 8, min: 10, price: 30, unit: "كيس", ts: Date.now() - 4000},
+      {id: 3, name: "شاي", qty: 3, min: 5, price: 45, unit: "علبة", ts: Date.now() - 3000},
+      {id: 4, name: "زيت", qty: 12, min: 6, price: 60, unit: "لتر", ts: Date.now() - 2000}
+    ];
+    seq = 5; save(); render(); clearErr();
+    tone(600, .1); setTimeout(function(){ tone(760, .12); }, 100);
+  });
+  $("clearBtn").addEventListener("click", function(){
+    if (!items.length) { showErr("الجرد فاضي أصلًا."); return; }
+    if (!confirm("هيتم مسح كل الأصناف من المتصفح. تكمل؟")) return;
+    items = []; save(); render(); clearErr(); tone(240, .16, "sawtooth");
+  });
+
+  /* ---------- CSV ---------- */
+  function csvText(){
+    var head = ["الصنف", "الوحدة", "الكمية", "الحد الأدنى", "سعر الوحدة", "قيمة الصنف", "الحالة"];
+    var lines = [head.join(",")];
+    items.forEach(function(it){
+      lines.push([it.name, it.unit, it.qty, it.min, it.price, value(it).toFixed(2),
+                  isLow(it) ? "تحت الحد" : "تمام"].map(function(c){
+        var s = String(c);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(","));
+    });
+    lines.push(["الإجمالي", "", units(), "", "", total().toFixed(2), ""].join(","));
+    return lines.join("\r\n");
+  }
+  $("csvBtn").addEventListener("click", function(){
+    if (!items.length) { showErr("مفيش أصناف تتصدّر. ضيف صنف الأول."); return; }
+    clearErr();
+    var blob = new Blob(["\uFEFF" + csvText()], {type: "text/csv;charset=utf-8;"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "مخزون-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    tone(700, .1); setTimeout(function(){ tone(920, .12); }, 90);
+  });
+
+  /* ---------- boot ---------- */
+  var had = load();
+  if (!had) {
+    items = [
+      {id: 1, name: "أرز", qty: 40, min: 10, price: 25, unit: "كيس", ts: Date.now() - 5000},
+      {id: 2, name: "سكر", qty: 8, min: 10, price: 30, unit: "كيس", ts: Date.now() - 4000},
+      {id: 3, name: "شاي", qty: 3, min: 5, price: 45, unit: "علبة", ts: Date.now() - 3000},
+      {id: 4, name: "زيت", qty: 12, min: 6, price: 60, unit: "لتر", ts: Date.now() - 2000}
+    ];
+    seq = 5; save();
+  }
+  render();
+
+  window.__makhzoon = {
+    items: function(){ return items.map(function(x){ return Object.assign({}, x); }); },
+    add: addItem,
+    remove: removeItem,
+    setQty: setQty,
+    total: total,
+    units: units,
+    lowCount: lowCount,
+    value: value,
+    isLow: isLow,
+    csv: csvText,
+    clear: function(){ items = []; save(); render(); },
+    seed: function(){ $("sampleBtn").click(); },
+    render: render
+  };
+})();
+</script>
+</body>
+</html>
